@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
+  # A manual run rebuilds the same source on today's base images, which is how
+  # operating-system fixes reach :latest between code changes.
+  workflow_dispatch:
 
 env:
   REGISTRY: ghcr.io
